@@ -9,109 +9,16 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Fjalla+One&family=Jost:wght@400;500&display=swap" rel="stylesheet">
-<style>
-/* Blocky is the primary typeface from the design. Add assets/fonts/Blocky.woff2 to use it; Anton is the fallback. */
-@font-face{font-family:"Blocky";src:url("assets/fonts/Blocky.woff2") format("woff2"),url("assets/fonts/Blocky.ttf") format("truetype");font-display:swap}
-:root{--ink:#161213;--cream:#f2d9a0;--black:#000;--gold:#ffb738;--red:#8d0000;
---display:"Blocky","Anton",Impact,sans-serif;--head:"Fjalla One","Bebas Neue",Impact,sans-serif;--body:"Jost","Futura","Century Gothic",sans-serif}
-*{box-sizing:border-box;margin:0}
-html{scroll-behavior:smooth;scroll-padding-top:4rem}
-body{background:var(--ink);color:var(--cream);font:400 1.125rem/1.6 var(--body)}
-body::before{content:"";position:fixed;inset:0;z-index:-1;background:var(--ink) url(assets/bg.jpg) center/cover}
-a{color:inherit}
-:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
-h1,h2{font:400 clamp(2.6rem,7vw,5.5rem)/1 var(--display);letter-spacing:.02em;text-transform:uppercase}
-h3{font:400 1.5rem/1.2 var(--head);color:var(--gold);margin-bottom:.4rem}
-.todo{background:rgba(255,183,56,.18);outline:1px dashed var(--gold);padding:0 .3em}
-
-/* frame, nav, rails */
-.frame{position:fixed;inset:0;border:12px solid var(--black);pointer-events:none;z-index:20}
-.brand{position:fixed;top:1.6rem;left:1.6rem;z-index:21;width:64px;height:64px}
-.brand img{width:100%;height:100%;object-fit:cover}
-nav{position:fixed;top:1.6rem;right:1.8rem;z-index:21;display:flex;flex-direction:column;align-items:flex-end;gap:.15rem;font:400 1.35rem/1.2 var(--display);letter-spacing:.04em;text-transform:uppercase;text-shadow:0 0 8px #000}
-nav a{text-decoration:none}
-nav a.on{color:var(--gold)}
-.social{position:fixed;left:1.8rem;bottom:1.8rem;z-index:21;display:flex;flex-direction:column;gap:.7rem;font:500 .95rem/1 var(--body)}
-.social a{display:grid;place-items:center;width:1.9rem;height:1.9rem;border:2px solid var(--cream);border-radius:50%;text-decoration:none;background:rgba(0,0,0,.45)}
-.down{position:fixed;right:1.9rem;bottom:1.4rem;z-index:21;font:400 2.4rem/1 var(--body);background:none;border:0;color:var(--cream);cursor:pointer}
-
-section{position:relative;padding:7rem clamp(4.5rem,9vw,8rem) 6rem;min-height:100svh}
-section:not(.hero){background:rgba(22,18,19,.72)}
-
-/* hero */
-.hero{display:grid;place-items:center;text-align:center;overflow:hidden;padding:0}
-.portrait{position:absolute;bottom:0;left:67%;transform:translateX(-50%);height:100svh;width:auto;max-width:none}
-.hero-text{position:relative;z-index:2;margin-right:auto;margin-left:auto}
-.who{font:500 clamp(.9rem,1.5vw,1.1rem)/1 var(--body);letter-spacing:.18em;color:var(--gold);text-transform:uppercase;margin-bottom:.4rem}
-.hero h1{font-size:clamp(3.6rem,15.5vh,9.5rem);line-height:.98;text-shadow:0 4px 30px rgba(0,0,0,.45)}
-.hero h1 span{display:block}
-.hero h1 .g{color:var(--gold)}
-@media(prefers-reduced-motion:no-preference){.hero h1 span{animation:in .7s both cubic-bezier(.2,.8,.2,1)}.hero h1 span:nth-child(2){animation-delay:.12s}.hero h1 span:nth-child(3){animation-delay:.24s}.hero h1 span:nth-child(4){animation-delay:.36s}.portrait{animation:fade 1.2s both}}
-@keyframes in{from{opacity:0;transform:translateY(40px)}}
-@keyframes fade{from{opacity:0}}
-
-/* about */
-.statement{font:400 clamp(2rem,5vw,4rem)/1.12 var(--head);max-width:16em;margin:1rem 0 3rem}
-.statement b{font-weight:400;color:var(--gold)}
-.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));gap:2rem 2.5rem;max-width:62rem}
-.cols p{max-width:34em}
-.cols .wide{grid-column:1/-1}
-
-/* comic panels */
-.panels{display:grid;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));gap:1.2rem;margin-top:2.5rem}
-.panel{position:relative;display:flex;flex-direction:column;justify-content:flex-end;min-height:20rem;padding:1.6rem 1.6rem 1.4rem;background:var(--gold);color:var(--black);text-decoration:none;
-filter:drop-shadow(0 0 0 #000)}
-.panel::before{content:"";position:absolute;inset:0;background:radial-gradient(#000 24%,transparent 27%) 0 0/12px 12px;-webkit-mask:linear-gradient(135deg,#000,transparent 50%);mask:linear-gradient(135deg,#000,transparent 50%);opacity:.8}
-.panel>*{position:relative}
-.panel:nth-child(1){clip-path:polygon(0 4%,100% 0,100% 96%,6% 100%)}
-.panel:nth-child(2){clip-path:polygon(4% 0,100% 3%,96% 100%,0 97%)}
-.panel:nth-child(3){clip-path:polygon(0 0,96% 4%,100% 100%,3% 96%)}
-.panel:nth-child(4){clip-path:polygon(5% 2%,100% 0,100% 100%,0 95%)}
-.panel h3{font:400 2rem/1 var(--display);color:var(--black)}
-.panel p{font:500 1rem/1.3 var(--body)}
-.panel:hover{background:var(--cream)}
-.cream{background:var(--cream);color:var(--black)}
-.doc{display:grid;grid-template-columns:repeat(auto-fit,minmax(13rem,1fr));gap:1rem;margin:1rem 0 2rem}
-.frame-slot{aspect-ratio:16/10;display:grid;place-items:center;text-align:center;padding:1rem;border:2px dashed var(--cream);font:400 1.3rem/1.2 var(--head)}
-.btn{display:inline-block;margin-top:1rem;padding:.7rem 1.6rem;background:var(--gold);color:var(--black);font:400 1.3rem/1 var(--display);letter-spacing:.04em;text-decoration:none;text-transform:uppercase;clip-path:polygon(0 0,100% 0,94% 100%,0 100%)}
-.btn:hover{background:var(--cream)}
-.block{max-width:46rem}
-.block+.block{margin-top:3rem}
-
-/* process diagrams */
-.fig{margin:1.2rem 0 3rem;overflow-x:auto;background:rgba(0,0,0,.55);border:2px solid var(--cream);padding:1rem}
-.fig svg{display:block;min-width:720px;width:100%;height:auto;font-family:var(--head)}
-figcaption{font-size:1rem;margin-top:.6rem;max-width:44rem}
-
-/* contact */
-.links{display:grid;grid-template-columns:repeat(2,auto);gap:.4rem 3rem;justify-content:start;margin:1.2rem 0 2rem}
-.links a{font:400 clamp(2.2rem,6vw,4.5rem)/1.1 var(--display);text-decoration:none;text-transform:uppercase}
-.links a:hover{color:var(--gold)}
-.mail{display:inline-block;padding:2.2rem 4rem 2.2rem 8rem;background:var(--cream);color:var(--gold);font:400 clamp(3rem,9vw,6.5rem)/1 var(--display);text-decoration:none;clip-path:polygon(0 0,100% 0,100% 100%,28% 100%);-webkit-text-stroke:1px rgba(0,0,0,.25)}
-.mail:hover{background:#fff}
-footer{padding:1.5rem;text-align:center;font-size:.9rem;background:var(--black)}
-
-@media(max-width:720px){
-.frame{border-width:8px}
-.brand{top:1.1rem;left:1.1rem;width:48px;height:48px}
-nav{top:1.1rem;right:1.2rem;font-size:1.05rem}
-.social{left:1.1rem;bottom:1.2rem}
-section{padding:6rem 1.4rem 5rem 3.8rem}
-.portrait{left:50%;height:72svh}
-.hero-text{align-self:end;padding-bottom:5rem;margin:0}
-.hero h1{font-size:clamp(3rem,16vw,5rem)}
-.mail{padding:1.6rem 2rem 1.6rem 4rem}
-}
-</style>
+<link rel="stylesheet" href="assets/style.css">
 </head>
 <body>
 <div class="frame" aria-hidden="true"></div>
 <a class="brand" href="#top" aria-label="Back to top"><img src="assets/logo.png" alt="Hazza logo"></a>
 <nav aria-label="Main">
-<a href="#about">About</a><a href="#work">Work</a><a href="#capstone">Capstone</a><a href="#research">Research</a><a href="#process">Process</a><a href="#contact">Contact</a>
+<a href="#about">About</a><a href="#work">Work</a><a href="#contact">Contact</a>
 </nav>
 <div class="social">
-<a href="#contact" aria-label="LinkedIn">in</a><a href="https://instagram.com/_hazzz4" aria-label="Instagram">ig</a><a href="#contact" aria-label="YouTube">yt</a><a href="#contact" aria-label="Behance">Bē</a>
+<a href="#contact" aria-label="LinkedIn">in</a><a href="https://instagram.com/_hazzz4" aria-label="Instagram">ig</a><a href="#contact" aria-label="YouTube">yt</a>
 </div>
 <button class="down" aria-label="Scroll to next section" onclick="window.scrollBy({top:innerHeight*.9})">↓</button>
 
@@ -145,85 +52,15 @@ section{padding:6rem 1.4rem 5rem 3.8rem}
 <a class="panel" href="#"><h3>Photography</h3><p class="todo">Project title and one-line description</p></a>
 <a class="panel" href="#"><h3>Filmmaking</h3><p class="todo">Project title and one-line description</p></a>
 <a class="panel" href="#"><h3>Theater</h3><p class="todo">Project title and one-line description</p></a>
+<a class="panel feature" href="capstone.html"><h3>Capstone</h3><p>Group project: concept, documentation, blog and individual research.</p></a>
 </div>
-</section>
-
-<section id="capstone">
-<h2>Capstone</h2>
-<div class="block">
-<h3>Group project: concept</h3>
-<p class="todo">[Project title.] Describe the central concept, its aims, and how the group developed it from first idea to current prototype.</p>
-</div>
-<div class="block" style="max-width:none">
-<h3>Documentation</h3>
-<p>Photos, video and infographics will be added during the spring semester.</p>
-<div class="doc"><div class="frame-slot">Photos</div><div class="frame-slot">Video</div><div class="frame-slot">Infographics</div></div>
-</div>
-<div class="block">
-<h3>Blog</h3>
-<p>Weekly notes on how the project is made.</p>
-<a class="btn" href="#" id="blog-link">Read the blog</a> <span class="todo" style="font-size:.9rem">replace # with your blog URL</span>
-</div>
-</section>
-
-<section id="research">
-<h2>Research</h2>
-<div class="block">
-<h3>Individual research paper</h3>
-<p>The paper will be published here after the final submission in the spring.</p>
-<div class="frame-slot" style="max-width:26rem;margin-top:1.5rem;aspect-ratio:3/2">Paper coming in spring</div>
-</div>
-</section>
-
-<section id="process">
-<h2>Process</h2>
-<p class="block">How the site was planned: first a wireframe of each screen, then a site map that sets the order visitors move through it.</p>
-<h3 style="margin-top:2rem">Wireframe</h3>
-<figure class="fig">
-<svg viewBox="0 0 900 470" role="img" aria-labelledby="wf-t" fill="none" stroke="#f2d9a0" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-<title id="wf-t">Low-resolution wireframe of six screens: landing, about, work, capstone, research and contact.</title>
-<defs><filter id="sk"><feTurbulence baseFrequency=".03" numOctaves="2" seed="4"/><feDisplacementMap in="SourceGraphic" scale="3"/></filter></defs>
-<g filter="url(#sk)" font-size="17" fill="#f2d9a0" stroke-width="2.2">
-<g transform="translate(10,10)"><rect width="280" height="200"/><rect x="12" y="12" width="26" height="26"/><path d="M200 16h64M210 28h54M215 40h49"/><rect x="170" y="60" width="90" height="130" stroke-dasharray="5 5"/><path d="M170 60l90 130M260 60l-90 130" stroke-width="1"/><path d="M40 90h110M55 112h85M60 134h80M50 156h100"/><circle cx="20" cy="140" r="5"/><circle cx="20" cy="158" r="5"/><circle cx="20" cy="176" r="5"/><text x="0" y="226" stroke="none">Landing: name + tagline over portrait</text></g>
-<g transform="translate(310,10)"><rect width="280" height="200"/><rect x="12" y="12" width="26" height="26"/><path d="M200 16h64M210 28h54M215 40h49"/><path d="M30 62h40M30 88h130M30 106h120M30 124h135M30 142h90"/><rect x="190" y="70" width="70" height="110" stroke-dasharray="5 5"/><path d="M30 168h60M110 168h60M190 168h60" stroke-width="1.2"/><text x="0" y="226" stroke="none">About: artist statement</text></g>
-<g transform="translate(610,10)"><rect width="280" height="200"/><rect x="12" y="12" width="26" height="26"/><path d="M200 16h64M210 28h54M215 40h49"/><path d="M30 62h60"/><path d="M30 82l60-4 6 50-60 8zM104 76l66-4 8 100-64 6zM184 74l76 4-4 44-72-8zM190 134l66 8-6 40-70-4z"/><text x="0" y="226" stroke="none">Work: four themed panels</text></g>
-<g transform="translate(10,250)"><rect width="280" height="200"/><rect x="12" y="12" width="26" height="26"/><path d="M200 16h64M210 28h54M215 40h49"/><path d="M30 62h70M30 84h140M30 100h120"/><rect x="30" y="122" width="64" height="38"/><rect x="106" y="122" width="64" height="38"/><rect x="182" y="122" width="64" height="38"/><path d="M30 178h60"/><text x="0" y="226" stroke="none">Capstone: concept, documentation, blog</text></g>
-<g transform="translate(310,250)"><rect width="280" height="200"/><rect x="12" y="12" width="26" height="26"/><path d="M200 16h64M210 28h54M215 40h49"/><path d="M30 62h80M30 88h120M30 104h110M30 120h125"/><rect x="190" y="80" width="60" height="80" stroke-dasharray="5 5"/><text x="0" y="226" stroke="none">Research: paper (added in spring)</text></g>
-<g transform="translate(610,250)"><rect width="280" height="200"/><rect x="12" y="12" width="26" height="26"/><path d="M200 16h64M210 28h54M215 40h49"/><path d="M30 70h50M100 70h50M30 110h50M100 110h50"/><path d="M165 66h95v100h-70z"/><path d="M200 112h40" stroke-width="4"/><text x="0" y="226" stroke="none">Contact: four links + email</text></g>
-</g></svg>
-<figcaption>Digital wireframe in a sketch style. Dashed boxes mark photos; the X marks the portrait. Every screen repeats the logo (top left) and navigation (top right).</figcaption>
-</figure>
-
-<h3>Site map</h3>
-<figure class="fig">
-<svg viewBox="0 0 1000 330" role="img" aria-labelledby="sm-t" fill="none" stroke="#f2d9a0" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-<title id="sm-t">Site map: Landing leads to About, Work, Capstone, Research and Contact in that order. Capstone contains Concept, Documentation and Blog.</title>
-<defs><marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0l10 5-10 5z" fill="#ffb738" stroke="none"/></marker></defs>
-<g font-size="20" fill="#f2d9a0" text-anchor="middle" stroke-width="2.2">
-<rect x="10" y="60" width="110" height="70" fill="#8d0000"/><text x="65" y="92" stroke="none">Landing</text><text x="65" y="114" font-size="14" stroke="none">name + tagline</text>
-<g stroke="#ffb738" marker-end="url(#ar)"><path d="M120 95h38"/><path d="M288 95h22"/><path d="M440 95h22"/><path d="M590 95h22"/><path d="M742 95h20"/></g>
-<rect x="160" y="60" width="126" height="70"/><text x="223" y="92" stroke="none">About</text><text x="223" y="114" font-size="14" stroke="none">artist statement</text>
-<rect x="312" y="60" width="126" height="70"/><text x="375" y="92" stroke="none">Work</text><text x="375" y="114" font-size="14" stroke="none">portfolio</text>
-<rect x="464" y="60" width="126" height="70"/><text x="527" y="92" stroke="none">Capstone</text><text x="527" y="114" font-size="14" stroke="none">group project</text>
-<rect x="616" y="60" width="126" height="70"/><text x="679" y="92" stroke="none">Research</text><text x="679" y="114" font-size="14" stroke="none">research paper</text>
-<rect x="766" y="60" width="126" height="70"/><text x="829" y="92" stroke="none">Contact</text><text x="829" y="114" font-size="14" stroke="none">links + email</text>
-<g fill="#ffb738" stroke="none" font-size="15"><text x="223" y="48">1</text><text x="375" y="48">2</text><text x="527" y="48">3</text><text x="679" y="48">4</text><text x="829" y="48">5</text></g>
-<path d="M527 130v28M424 158h236M424 158v20M542 158v20M660 158v20" stroke-width="1.8"/>
-<rect x="378" y="178" width="92" height="44" stroke-width="1.8"/><text x="424" y="205" font-size="15" stroke="none">Concept</text>
-<rect x="482" y="178" width="120" height="44" stroke-width="1.8"/><text x="542" y="205" font-size="15" stroke="none">Documentation</text>
-<rect x="614" y="178" width="92" height="44" stroke-width="1.8" stroke-dasharray="6 6"/><text x="660" y="205" font-size="15" stroke="none">Blog (link)</text>
-<path d="M65 130v82" stroke-dasharray="6 6" stroke-width="1.8"/>
-<rect x="10" y="212" width="130" height="50" stroke-dasharray="6 6" stroke-width="1.8"/><text x="75" y="236" font-size="15" stroke="none">Process</text><text x="75" y="254" font-size="12" stroke="none">wireframe, site map</text>
-</g></svg>
-<figcaption>Visitors are led from who I am (About), to what I make (Work), to the semester project (Capstone), to the paper (Research), and then to Contact. The Capstone page holds the Concept, Documentation and a link out to the Blog. Process sits off the main path for readers who want to see how the site was planned.</figcaption>
-</figure>
 </section>
 
 <section id="contact">
 <h2>Let’s connect</h2>
 <div class="links">
 <a href="#" id="li">LinkedIn</a><a href="#" id="yt">YouTube</a>
-<a href="#" id="be">Behance</a><a href="https://instagram.com/_hazzz4">Instagram</a>
+<a href="https://instagram.com/_hazzz4">Instagram</a>
 </div>
 <a class="mail" href="mailto:ma7762@nyu.edu">Email</a>
 </section>
