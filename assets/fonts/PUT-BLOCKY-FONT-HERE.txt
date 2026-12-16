@@ -1,0 +1,2 @@
+Add your Blocky font file here as Blocky.woff2 (or Blocky.ttf). The site picks it up automatically.
+Until then it falls back to Anton from Google Fonts.
